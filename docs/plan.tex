@@ -68,7 +68,7 @@ Wed Dec 2 & \texttt{trade} (money/property combinations, rejection rules for imp
 Every day & Add saved-game test cases for the day's features; run \texttt{valgrind}; commit. & --- \\
 Wed Dec 2 & Start \texttt{design.pdf} and \texttt{uml-final.pdf} in the evening. & Core \\
 Thu Dec 3 & Bug fixes, robustness against misspelled commands; finish the documents; enhancements only if everything else works. & Core \\
-Fri Dec 4 & No new code after 11:00 am (the specification recommends none in the last six hours). Prepare the demo script and saved games; submit by 5:00 pm. & Core \\
+Fri Dec 4 & Prepare the demo script and saved games. & Core \\
 \bottomrule
 \end{longtable}
 
@@ -76,32 +76,14 @@ Fri Dec 4 & No new code after 11:00 am (the specification recommends none in the
 
 \subsection*{1. After reading this subsection, would the Observer Pattern be a good pattern to use when implementing a gameboard? Why or why not?}
 
-Yes, for the relationship between the game state and its \emph{displays}, but not for the relationships between squares.
-
-The board display has to be redrawn after almost every command: whenever a player moves, buys a property, builds an improvement, mortgages or goes bankrupt. If the game logic called the display directly at each of these points, the logic would depend on the display and every new kind of change would need another explicit call. With the Observer pattern, \cls{Game} is a \cls{Subject} that calls \texttt{notifyObservers()} after each state change, and \cls{TextDisplay} is an \cls{Observer} that reads the current state and redraws. The game logic does not know how, or how many times, it is being displayed, so adding a graphical display later means writing one new \cls{Observer} subclass and attaching it, with no change to the game rules. This lowers coupling and keeps each class cohesive.
-
-Observer is \emph{not} a good fit for interactions between the squares themselves. A square's behaviour depends on the player who lands on it and on global rules (for example, rent depends on whether the owner holds the whole monopoly), not on events broadcast by other squares. Making all 40 squares observe each other would create many-to-many dependencies and make the order of updates hard to reason about. Instead, an \cls{Academic} building asks its \cls{MonopolyBlock} directly when it needs to know about the other buildings in its set, which is simpler and easier to test.
+Yes. The board display has to be redrawn after almost every command: when a player moves, buys a property, builds an improvement, mortgages or goes bankrupt. With the Observer pattern, \cls{Game} is a \cls{Subject} that notifies its observers after each state change, and \cls{TextDisplay} is an \cls{Observer} that redraws the board. The game rules never call the display directly, so the two are loosely coupled, and another display (for example, a graphical one) could be added as a second observer without changing the game logic.
 
 \subsection*{2. Suppose that we wanted to model SLC and Needles Hall more closely to Chance and Community Chest cards. Is there a suitable design pattern you could use? How would you use it?}
 
-Yes: to model them as cards, I would represent each card as an object using the \textbf{Command} (or Strategy) pattern, and keep the cards in a deck.
-
-An abstract \cls{Card} class declares a single pure virtual method, \texttt{apply(Player\&, Game\&)}. Each kind of effect is a concrete subclass: \cls{MoveCard} (move forward or back $n$ squares), \cls{GoToTimsCard}, \cls{AdvanceToOSAPCard}, \cls{MoneyCard} (gain or lose a fixed amount) and \cls{RimCupCard}. A \cls{Deck} owns its cards (as \texttt{unique\_ptr<Card>}) and draws one when a player lands on the square. SLC and Needles Hall are both instances of one \cls{CardSquare} class, configured with different decks, so neither square contains any \texttt{if}/\texttt{else} logic about specific outcomes.
-
-The \cls{Deck} would hold a shuffled sequence of cards, draw from the top and put cards back at the bottom, and a card like ``Get out of DC Tims Line free'' could be kept by the player until used and then returned. New card types would be new \cls{Card} subclasses, and a deck's contents could even be read from a file, without changing \cls{CardSquare}, \cls{Game} or the existing cards.
-
-For the specification as written, I do not plan to build this. The outcomes are independent random draws with fixed probabilities, not cards that are drawn and returned, so my \cls{SLC} and \cls{NeedlesHall} squares each hold a small table of (probability, effect) pairs and pick from it when a player lands. Because all of that logic sits behind \texttt{onLand()}, switching to the card design later would only change those two classes.
+Yes, the Command pattern. Each card would be an object with a single method, \texttt{apply(Player\&, Game\&)}, declared in an abstract \cls{Card} class. Each kind of effect would be a concrete subclass, such as \cls{MoveCard} (move forward or back $n$ squares) and \cls{MoneyCard} (gain or lose an amount). SLC and Needles Hall would each own a deck of these cards; when a player lands, the square draws the top card, calls \texttt{apply()} and returns the card to the bottom of the deck. Adding a new card would mean adding one new subclass, with no changes to the squares or the game.
 
 \subsection*{3. Is the Decorator Pattern a good pattern to use when implementing Improvements? Why or why not?}
 
-No. Although improvements look like ``extra features added to a building'', the Decorator pattern is a poor fit for them, for three reasons.
-
-\begin{enumerate}
-  \item \textbf{Improvements are data, not behaviour.} An improvement does not add new behaviour to a building; it only changes which entry of the building's tuition table is used. The tuition for each improvement level is given explicitly in Table 1 and is not computed by layering one modification on top of another, so a simple counter (0--5) indexing an array of six tuition values represents it exactly.
-  \item \textbf{Improvements must be removed and inspected.} Players sell improvements, must sell them all before mortgaging, and trades are rejected if any building in the monopoly is improved. With decorators, selling means unwrapping the outermost decorator and re-linking whatever refers to the building (the board, the owner's property list and the monopoly block), and finding out how many improvements exist means walking the chain. These operations are trivial with an integer.
-  \item \textbf{Identity matters.} Many objects hold references to a specific building. Wrapping it in decorators changes which object represents the building on the board, which would make those references stale and complicate ownership with \texttt{unique\_ptr}.
-\end{enumerate}
-
-I therefore store the number of improvements as an integer in \cls{Academic}, together with its tuition table and improvement cost. \texttt{rent()} looks up the current tuition (doubled when the owner holds the full, unimproved monopoly), and \texttt{buyImprovement()}/\texttt{sellImprovement()} check the rules and adjust the count. This keeps the code simple, makes saving and loading the improvement count direct, and still lets the display show one \texttt{I} per improvement. Decorator would be more appropriate if improvements had genuinely different, combinable behaviours, which they do not in Watopoly.
+No. An improvement does not add new behaviour to a building; it only changes which tuition value from Table 1 applies, so the number of improvements (0--5) can be stored as an integer that indexes the building's tuition table. Improvements also have to be counted and removed: players sell them, must sell them all before mortgaging, and cannot trade a property in an improved monopoly. With decorators, each of these would mean walking or unwrapping a chain of wrapper objects and updating everything that refers to the building, whereas with an integer they are simple checks and decrements.
 
 \end{document}
