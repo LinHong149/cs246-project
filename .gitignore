@@ -1,0 +1,23 @@
+# C++20 module / build output
+gcm.cache/
+*.o
+*.d
+*.gch
+*.pcm
+
+# Executables (whichever project this ends up being)
+biquadris
+raiinet
+watopoly
+a.out
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+
+# Debugging
+core
+vgcore.*
