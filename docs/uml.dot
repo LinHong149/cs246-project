@@ -1,0 +1,157 @@
+// Watopoly UML class model (Due Date 1). Render: dot -Tsvg uml.dot -o uml.svg
+digraph Watopoly {
+  graph [rankdir=TB, splines=ortho, nodesep=0.35, ranksep=0.55, fontname="Helvetica", fontsize=11, pad=0.3, newrank=true];
+  node  [shape=plain, fontname="Helvetica", fontsize=10];
+  edge  [fontname="Helvetica", fontsize=9, arrowsize=0.8];
+
+  // ---------- helpers: <b>name</b> = class, <i>name</i> = abstract ----------
+
+  Subject [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#f3f6fb">
+    <tr><td><i><b>Subject</b></i></td></tr><hr/>
+    <tr><td align="left">+ attach(o: Observer*)<br align="left"/>+ detach(o: Observer*)<br align="left"/>+ notifyObservers()<br align="left"/></td></tr></table>>];
+
+  Observer [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#f3f6fb">
+    <tr><td><i><b>Observer</b></i></td></tr><hr/>
+    <tr><td align="left"><i>+ notify(s: Subject&amp;)</i><br align="left"/></td></tr></table>>];
+
+  TextDisplay [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3">
+    <tr><td><b>TextDisplay</b></td></tr><hr/>
+    <tr><td align="left">+ notify(s: Subject&amp;)<br align="left"/>+ operator&lt;&lt;(out, TextDisplay)<br align="left"/></td></tr></table>>];
+
+  Game [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#fff7e6">
+    <tr><td><b>Game</b></td></tr><hr/>
+    <tr><td align="left">+ roll()<br align="left"/>+ roll(d1: int, d2: int)  <font color="#777777">// -testing</font><br align="left"/>+ next()<br align="left"/>+ trade(name, give, receive)<br align="left"/>+ improve(property, buy: bool)<br align="left"/>+ mortgage(property)<br align="left"/>+ unmortgage(property)<br align="left"/>+ bankrupt()<br align="left"/>+ showAssets()<br align="left"/>+ showAll()<br align="left"/>+ save(file)<br align="left"/>+ movePlayer(p: Player&amp;, steps: int)<br align="left"/>+ sendToTims(p: Player&amp;)<br align="left"/>+ charge(debtor: Player&amp;, creditor: Player*, amount: int)<br align="left"/>+ auction(p: Property&amp;)<br align="left"/>+ awardCupAllowed(): bool<br align="left"/>+ isOver(): bool<br align="left"/></td></tr></table>>];
+
+  CommandInterpreter [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3">
+    <tr><td><b>CommandInterpreter</b></td></tr><hr/>
+    <tr><td align="left">+ run(in: istream&amp;)<br align="left"/>+ addCommand(name, cmd: unique_ptr&lt;Command&gt;)<br align="left"/>+ rename(oldName, newName)<br align="left"/></td></tr></table>>];
+
+  Command [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#f3f6fb">
+    <tr><td><i><b>Command</b></i></td></tr><hr/>
+    <tr><td align="left"><i>+ execute(g: Game&amp;, args: vector&lt;string&gt;)</i><br align="left"/>+ allowedNow(g: Game&amp;): bool<br align="left"/></td></tr></table>>];
+
+  Commands [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3">
+    <tr><td colspan="2"><b>Concrete commands</b> <font color="#777777">(one class each)</font></td></tr>
+    <tr><td align="left"><b>RollCommand</b><br align="left"/><b>NextCommand</b><br align="left"/><b>TradeCommand</b><br align="left"/><b>ImproveCommand</b><br align="left"/><b>MortgageCommand</b><br align="left"/></td>
+        <td align="left"><b>UnmortgageCommand</b><br align="left"/><b>BankruptCommand</b><br align="left"/><b>AssetsCommand</b><br align="left"/><b>AllCommand</b><br align="left"/><b>SaveCommand</b><br align="left"/></td></tr><hr/>
+    <tr><td colspan="2" align="left">+ execute(g: Game&amp;, args: vector&lt;string&gt;)<br align="left"/></td></tr></table>>];
+
+  Dice [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3">
+    <tr><td><b>Dice</b></td></tr><hr/>
+    <tr><td align="left">+ roll(): pair&lt;int,int&gt;<br align="left"/>+ isDoubles(): bool<br align="left"/>+ randomInt(lo: int, hi: int): int<br align="left"/></td></tr></table>>];
+
+  Auction [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3">
+    <tr><td><b>Auction</b></td></tr><hr/>
+    <tr><td align="left">+ run(p: Property&amp;, bidders: vector&lt;Player*&gt;): Player*<br align="left"/></td></tr></table>>];
+
+  GameIO [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3">
+    <tr><td><b>GameIO</b></td></tr><hr/>
+    <tr><td align="left">+ save(g: const Game&amp;, file)<br align="left"/>+ load(file): unique_ptr&lt;Game&gt;<br align="left"/></td></tr></table>>];
+
+  BoardFactory [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3">
+    <tr><td><b>BoardFactory</b></td></tr><hr/>
+    <tr><td align="left">+ createStandardBoard(): unique_ptr&lt;Board&gt;<br align="left"/></td></tr></table>>];
+
+  Player [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#fff7e6">
+    <tr><td><b>Player</b></td></tr><hr/>
+    <tr><td align="left">+ pay(amount: int)<br align="left"/>+ receive(amount: int)<br align="left"/>+ canAfford(amount: int): bool<br align="left"/>+ netWorth(): int<br align="left"/>+ maxRaisable(): int<br align="left"/></td></tr></table>>];
+
+  Board [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#fff7e6">
+    <tr><td><b>Board</b></td></tr><hr/>
+    <tr><td align="left">+ squareAt(i: int): Square&amp;<br align="left"/>+ findProperty(name): Property*<br align="left"/>+ blockOf(a: const Academic&amp;): MonopolyBlock&amp;<br align="left"/>+ distance(from: int, to: int): int<br align="left"/></td></tr></table>>];
+
+  MonopolyBlock [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3">
+    <tr><td><b>MonopolyBlock</b></td></tr><hr/>
+    <tr><td align="left">+ ownedEntirelyBy(p: const Player*): bool<br align="left"/>+ hasImprovements(): bool<br align="left"/></td></tr></table>>];
+
+  Square [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#f3f6fb">
+    <tr><td><i><b>Square</b></i></td></tr><hr/>
+    <tr><td align="left"><i>+ onLand(p: Player&amp;, g: Game&amp;)</i><br align="left"/>+ onPass(p: Player&amp;, g: Game&amp;)<br align="left"/></td></tr></table>>];
+
+  Property [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#f3f6fb">
+    <tr><td><i><b>Property</b></i></td></tr><hr/>
+    <tr><td align="left">+ onLand(p: Player&amp;, g: Game&amp;)<br align="left"/><i>+ rent(g: const Game&amp;): int</i><br align="left"/>+ buy(p: Player&amp;)<br align="left"/>+ mortgage()<br align="left"/>+ unmortgage()<br align="left"/>+ worth(): int<br align="left"/></td></tr></table>>];
+
+  Academic [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3">
+    <tr><td><b>Academic</b></td></tr><hr/>
+    <tr><td align="left">+ rent(g: const Game&amp;): int<br align="left"/>+ buyImprovement()<br align="left"/>+ sellImprovement()<br align="left"/>+ worth(): int<br align="left"/></td></tr></table>>];
+
+  Residence [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3">
+    <tr><td><b>Residence</b></td></tr><hr/>
+    <tr><td align="left">+ rent(g: const Game&amp;): int<br align="left"/></td></tr></table>>];
+
+  Gym [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3">
+    <tr><td><b>Gym</b></td></tr><hr/>
+    <tr><td align="left">+ rent(g: const Game&amp;): int<br align="left"/></td></tr></table>>];
+
+  CollectOSAP [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3">
+    <tr><td><b>CollectOSAP</b></td></tr><hr/>
+    <tr><td align="left">+ onLand(p, g)<br align="left"/>+ onPass(p, g)<br align="left"/></td></tr></table>>];
+
+  DCTimsLine [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3">
+    <tr><td><b>DCTimsLine</b></td></tr><hr/>
+    <tr><td align="left">+ onLand(p, g)<br align="left"/>+ attemptLeave(p, g)<br align="left"/></td></tr></table>>];
+
+  SimpleSquares [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3">
+    <tr><td><b>GoToTims, GooseNesting,<br/>TuitionSquare, CoopFee</b></td></tr><hr/>
+    <tr><td align="left">+ onLand(p, g)  <font color="#777777">// one class each</font><br align="left"/></td></tr></table>>];
+
+  CardSquare [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3">
+    <tr><td><b>CardSquare</b></td></tr><tr><td><font color="#777777">(SLC, Needles Hall)</font></td></tr><hr/>
+    <tr><td align="left">+ onLand(p, g)<br align="left"/></td></tr></table>>];
+
+  Deck [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3">
+    <tr><td><b>Deck</b></td></tr><hr/>
+    <tr><td align="left">+ draw(d: Dice&amp;): Card&amp;<br align="left"/>+ add(c: unique_ptr&lt;Card&gt;, weight: int)<br align="left"/></td></tr></table>>];
+
+  Card [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#f3f6fb">
+    <tr><td><i><b>Card</b></i></td></tr><hr/>
+    <tr><td align="left"><i>+ apply(p: Player&amp;, g: Game&amp;)</i><br align="left"/></td></tr></table>>];
+
+  Cards [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3">
+    <tr><td><b>MoveCard, GoToTimsCard, AdvanceToOSAPCard,<br/>MoneyCard, RimCupCard</b></td></tr><hr/>
+    <tr><td align="left">+ apply(p: Player&amp;, g: Game&amp;)  <font color="#777777">// one class each</font><br align="left"/></td></tr></table>>];
+
+  // ---------- layout hints ----------
+  { rank=same; Subject; Observer; TextDisplay; CommandInterpreter; Command; }
+  { rank=same; Game; Commands; }
+  { rank=same; Board; Player; Dice; Auction; GameIO; }
+  { rank=same; Square; MonopolyBlock; BoardFactory; }
+  { rank=same; Academic; Residence; Gym; CollectOSAP; DCTimsLine; SimpleSquares; CardSquare; }
+  { rank=same; Deck; Card; Cards; }
+
+  // ---------- inheritance (hollow triangle) ----------
+  edge [arrowhead=empty, style=solid];
+  Game -> Subject;
+  TextDisplay -> Observer;
+  Commands -> Command;
+  Property -> Square;
+  Academic -> Property; Residence -> Property; Gym -> Property;
+  CollectOSAP -> Square; DCTimsLine -> Square; SimpleSquares -> Square; CardSquare -> Square;
+  Cards -> Card;
+
+  // ---------- composition (filled diamond at owner) ----------
+  edge [arrowhead=none, arrowtail=diamond, dir=back];
+  Game -> Board [headlabel="1"];
+  Game -> Player [headlabel="2..6"];
+  Game -> Dice [headlabel="1"];
+  CommandInterpreter -> Command [headlabel="*"];
+  Board -> Square [headlabel="40"];
+  Board -> MonopolyBlock [headlabel="8"];
+  CardSquare -> Deck [headlabel="1"];
+  Deck -> Card [headlabel="*"];
+
+  // ---------- aggregation (hollow diamond: non-owning) ----------
+  edge [arrowhead=none, arrowtail=odiamond, dir=back];
+  Subject -> Observer [headlabel="*"];
+  MonopolyBlock -> Academic [headlabel="2..3"];
+  Player -> Property [headlabel="*", taillabel="owner 0..1"];
+
+  // ---------- association / dependency ----------
+  edge [arrowhead=vee, arrowtail=none, dir=forward, style=solid];
+  CommandInterpreter -> Game [xlabel="drives"];
+  edge [style=dashed];
+  Game -> Auction [xlabel="uses"];
+  Game -> GameIO [xlabel="uses"];
+  BoardFactory -> Board [xlabel="creates"];
+}

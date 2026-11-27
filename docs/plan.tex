@@ -1,0 +1,135 @@
+% Watopoly plan of attack (Due Date 1)
+% Build:  pdflatex plan.tex   (run twice for cross-references)
+% Edit the three names below and rebuild.
+\documentclass[11pt]{article}
+\usepackage[letterpaper, margin=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\memA}{Partner A}   % <-- replace with real names
+\newcommand{\memB}{Partner B}
+\newcommand{\memC}{Partner C}
+
+\titleformat{\section}{\large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{12pt}{4pt}
+\titlespacing*{\subsection}{0pt}{8pt}{2pt}
+\setlist{itemsep=1pt, topsep=3pt}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\newcommand{\cls}[1]{\texttt{#1}}
+
+\begin{document}
+
+{\LARGE\bfseries Watopoly --- Plan of Attack}\\[3pt]
+{\large CS246 Fall 2026 \quad Due Date 1}\\[2pt]
+Team: \memA, \memB, \memC
+
+\section{Overview}
+
+We are implementing Watopoly, a Monopoly variant played on a 40-square board of University of Waterloo buildings, for 2--6 human players, with a text display, saving and loading (\texttt{-load}), and a testing mode (\texttt{-testing}). Our design (see \texttt{uml.pdf}) is built around a \cls{Game} controller that owns the \cls{Board}, the \cls{Player}s and the \cls{Dice}. Each square on the board is an object in a \cls{Square} class hierarchy that decides what happens when a player lands on it, so adding or changing a square never requires changes to the game loop.
+
+Our guiding principle, taken from the specification, is \emph{always have a working program}. We follow the specification's priority list: load/new game, then movement and rent, then buying, bankruptcy, saving, SLC/Needles Hall, improvements and finally trading. Every feature is merged into \texttt{main} only once it compiles and passes our tests, so at any point we can submit something that runs.
+
+We will also target the bonus for completing the project without explicit memory management: all ownership is through \texttt{std::unique\_ptr} and STL containers, and raw pointers are used only as non-owning references (for example, a property's owner).
+
+\section{Project Breakdown and Schedule}
+
+The work is divided into vertical slices, so each partner owns a part of the game from the data model through to the commands that use it. This minimises merge conflicts and means each of us can explain our part in depth at the demo. Shared infrastructure (modules, \texttt{Makefile}, the core interfaces) is done together on day one.
+
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}p{0.9in}p{3.55in}p{1.45in}@{}}
+\toprule
+\textbf{Date} & \textbf{Task} & \textbf{Owner} \\
+\midrule
+\endhead
+\multicolumn{3}{@{}l}{\textit{Phase 1 --- Foundations (playable skeleton)}} \\
+Fri Nov 27 & Repository, \texttt{Makefile}, module layout; agree on the interfaces of \cls{Square}, \cls{Property}, \cls{Player}, \cls{Game} and \cls{Command} from the UML. & All \\
+Sat Nov 28 & \cls{Square}/\cls{Property} hierarchy; \cls{Academic}, \cls{Residence}, \cls{Gym} with rent rules; \cls{MonopolyBlock}; \cls{BoardFactory} loading the building table. & \memA \\
+Sat Nov 28 & \cls{TextDisplay}: draw the 40-square board with player pieces and improvement markers, using the Observer pattern. & \memB \\
+Sat Nov 28 & \cls{CommandInterpreter} and \cls{Command} framework; new-game setup (number of players, names, pieces, \$1500 each); \cls{Dice} with an optional seed. & \memC \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Phase 2 --- Core gameplay}} \\
+Sun Nov 29 & \texttt{roll}, \texttt{next}, movement, passing and landing on Collect OSAP, doubles and three-doubles to DC Tims Line; \texttt{roll d1 d2} in testing mode. & \memC \\
+Sun Nov 29 & Landing on properties: buying, paying tuition/rent, mortgaged properties paying nothing. & \memA \\
+Sun Nov 29 & \cls{GameIO}: \texttt{-load} and \texttt{save} in the exact specified file format, including the DC Tims Line cases. & \memB \\
+Mon Nov 30 & Debt handling: \cls{Game::charge}, raising money while in debt, \texttt{bankrupt} (to a player and to the Bank). & \memA \\
+Mon Nov 30 & \cls{Auction} (bidding and withdrawing), triggered by declining to buy and by bankruptcy to the Bank. & \memB \\
+Mon Nov 30 & DC Tims Line procedure (doubles, pay \$50, Roll Up the Rim cup, forced exit on the third turn); Go to Tims, Goose Nesting, Coop Fee, Tuition (\$300 or 10\%). & \memC \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Phase 3 --- Remaining features}} \\
+Tue Dec 1 & \cls{CardSquare}, \cls{Deck}, \cls{Card} subclasses for SLC and Needles Hall with the specified probabilities; Roll Up the Rim cups (1\%, max 4 active). & \memC \\
+Tue Dec 1 & \texttt{improve buy/sell}, \texttt{mortgage}, \texttt{unmortgage}, including the 10\% fee for receiving a mortgaged property. & \memA \\
+Tue Dec 1 & \texttt{trade} (money/property combinations, rejection rules for improved monopolies); \texttt{assets} and \texttt{all}. & \memB \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Phase 4 --- Testing, documentation, submission}} \\
+Wed Dec 2 & Integration testing with saved-game scenarios for every feature; \texttt{valgrind} leak checks; fix bugs. & All \\
+Wed Dec 2 & Draft \texttt{design.pdf} and \texttt{uml-final.pdf}; answer the final questions. & All \\
+Thu Dec 3 & Bug fixes, robustness against misspelled commands; optional enhancements if the core is complete; finish documents. & All \\
+Fri Dec 4 & No new code after 11:00 am (spec recommends none in the last six hours). Prepare the demo script and saved games; submit by 5:00 pm. & All \\
+\bottomrule
+\end{longtable}
+
+\subsection*{Responsibilities summary}
+\begin{itemize}
+  \item \textbf{\memA} --- the property model: squares, buildings, rent, buying, improvements, mortgages, debt and bankruptcy.
+  \item \textbf{\memB} --- presentation and persistence: the text display, saving and loading, auctions, trading and asset reports.
+  \item \textbf{\memC} --- turn flow: the command interpreter, dice, movement, the DC Tims Line, non-property squares, and the SLC/Needles Hall cards.
+\end{itemize}
+
+\subsection*{Process}
+\begin{itemize}
+  \item Each feature is developed on its own branch and merged into \texttt{main} by pull request after another partner has reviewed it, and only once \texttt{make} succeeds on the student environment.
+  \item Testing mode and saved games are our main test tools: for each feature we keep a saved game that sets up the situation, plus a script of commands and the expected output.
+  \item We meet (briefly) every evening to integrate, re-check the schedule and reassign work if someone falls behind.
+\end{itemize}
+
+\section{Answers to Specification Questions}
+
+\subsection*{Question 1. After reading this subsection, would the Observer Pattern be a good pattern to use when implementing a gameboard? Why or why not?}
+
+Yes, for the relationship between the game state and its \emph{displays}, but not for the relationships between squares.
+
+The board display has to be redrawn after almost every command: whenever a player moves, buys a property, builds an improvement, mortgages or goes bankrupt. If the game logic called the display directly at each of these points, the logic would depend on the display and every new kind of change would need another explicit call. With the Observer pattern, \cls{Game} is a \cls{Subject} that calls \texttt{notifyObservers()} after each state change, and \cls{TextDisplay} is an \cls{Observer} that reads the current state and redraws. The game logic does not know how, or how many times, it is being displayed, so adding a graphical display later means writing one new \cls{Observer} subclass and attaching it, with no change to the game rules. This lowers coupling and keeps each class cohesive.
+
+Observer is \emph{not} a good fit for interactions between the squares themselves. A square's behaviour depends on the player who lands on it and on global rules (for example, rent depends on whether the owner holds the whole monopoly), not on events broadcast by other squares. Making all 40 squares observe each other would create many-to-many dependencies and make the order of updates hard to reason about. Instead, an \cls{Academic} building asks its \cls{MonopolyBlock} directly when it needs to know about the other buildings in its set, which is simpler and easier to test.
+
+\subsection*{Question 2. Suppose that we wanted to model SLC and Needles Hall more closely to Chance and Community Chest cards. Is there a suitable design pattern you could use? How would you use it?}
+
+Yes: we would represent each card as an object using the \textbf{Command} (or Strategy) pattern, and keep the cards in a deck.
+
+An abstract \cls{Card} class declares a single pure virtual method, \texttt{apply(Player\&, Game\&)}. Each kind of effect is a concrete subclass: \cls{MoveCard} (move forward or back $n$ squares), \cls{GoToTimsCard}, \cls{AdvanceToOSAPCard}, \cls{MoneyCard} (gain or lose a fixed amount) and \cls{RimCupCard}. A \cls{Deck} owns its cards (as \texttt{unique\_ptr<Card>}) and draws one when a player lands on the square. SLC and Needles Hall are both instances of one \cls{CardSquare} class, configured with different decks, so neither square contains any \texttt{if}/\texttt{else} logic about specific outcomes.
+
+To match the current specification, our \cls{Deck} stores a weight with each card and draws with the given probabilities (for example, ``Back 3'' has weight 3 out of 24). To model real Chance and Community Chest cards more closely, only the \cls{Deck} would change: it would hold a shuffled sequence of cards, draw from the top and put cards back at the bottom, and a card like ``Get out of DC Tims Line free'' could be kept by the player until used and then returned. New card types are new \cls{Card} subclasses, and a deck's contents could even be read from a file, without changing \cls{CardSquare}, \cls{Game} or the existing cards.
+
+\subsection*{Question 3. Is the Decorator Pattern a good pattern to use when implementing Improvements? Why or why not?}
+
+No. Although improvements look like ``extra features added to a building'', the Decorator pattern is a poor fit for them, for three reasons.
+
+\begin{enumerate}
+  \item \textbf{Improvements are data, not behaviour.} An improvement does not add new behaviour to a building; it only changes which entry of the building's tuition table is used. The tuition for each improvement level is given explicitly in Table 1 and is not computed by layering one modification on top of another, so a simple counter (0--5) indexing an array of six tuition values represents it exactly.
+  \item \textbf{Improvements must be removed and inspected.} Players sell improvements, must sell them all before mortgaging, and trades are rejected if any building in the monopoly is improved. With decorators, selling means unwrapping the outermost decorator and re-linking whatever refers to the building (the board, the owner's property list and the monopoly block), and finding out how many improvements exist means walking the chain. These operations are trivial with an integer.
+  \item \textbf{Identity matters.} Many objects hold references to a specific building. Wrapping it in decorators changes which object represents the building on the board, which would make those references stale and complicate ownership with \texttt{unique\_ptr}.
+\end{enumerate}
+
+We therefore store the number of improvements as an integer in \cls{Academic}, together with its tuition table and improvement cost. \texttt{rent()} looks up the current tuition (doubled when the owner holds the full, unimproved monopoly), and \texttt{buyImprovement()}/\texttt{sellImprovement()} check the rules and adjust the count. This keeps the code simple, makes saving and loading the improvement count direct, and still lets the display show one \texttt{I} per improvement. Decorator would be more appropriate if improvements had genuinely different, combinable behaviours, which they do not in Watopoly.
+
+\section{Design Notes Supporting the Plan}
+
+\begin{itemize}
+  \item \textbf{Data-driven board.} \cls{BoardFactory} creates the 40 squares from tables that mirror the specification (name, block, cost, improvement cost, tuition levels). Changing a price or a tuition value, or reordering the board, is a data change only.
+  \item \textbf{Polymorphic squares.} The game loop calls \texttt{square.onLand(player, game)} and never checks what kind of square it is. Rent differences are handled by \cls{Academic}, \cls{Residence} and \cls{Gym} overriding \texttt{rent()}.
+  \item \textbf{One place for payments.} All payments go through \texttt{Game::charge(debtor, creditor, amount)}, where a null creditor means the Bank. This single function handles insufficient funds, raising money and bankruptcy, so tuition, rent, fees and Needles Hall all behave consistently.
+  \item \textbf{Command objects.} \cls{CommandInterpreter} maps command names to \cls{Command} objects, and each command checks whether it is currently allowed (for example, \texttt{bankrupt} only when the player owes more than they have). Unknown or misspelled commands print a help message instead of crashing.
+  \item \textbf{Separate persistence.} \cls{GameIO} is the only class that knows the save-file format, so the format can change without touching game logic.
+\end{itemize}
+
+\end{document}
