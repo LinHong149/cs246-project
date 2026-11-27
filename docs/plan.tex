@@ -27,9 +27,8 @@
 
 \begin{document}
 
-{\LARGE\bfseries Watopoly --- Plan of Attack}\\[3pt]
+{\LARGE\bfseries Watopoly Plan of Attack}\\[3pt]
 {\large CS246 Fall 2026 \quad Due Date 1}\\[2pt]
-\me\ (working individually)
 
 \section{Overview}
 
@@ -50,10 +49,10 @@ All tasks are mine. Each task is marked with a priority: \textbf{Core} tasks are
 \midrule
 \endhead
 \multicolumn{3}{@{}l}{\textit{Phase 1 --- Foundations (playable skeleton)}} \\
-Fri Nov 27 & Repository, \texttt{Makefile}, module layout; write the interfaces of \cls{Square}, \cls{Property}, \cls{Player}, \cls{Game} and \cls{Command} from the UML. & Core \\
-Sat Nov 28 & \cls{BoardFactory} and the \cls{Square}/\cls{Property} hierarchy with all 40 squares; \cls{Academic}, \cls{Residence}, \cls{Gym} rent rules; \cls{MonopolyBlock}. & Core \\
+Fri Nov 27 & Repository, \texttt{Makefile}, module layout; write the interfaces of \cls{Square}, \cls{Property}, \cls{Player}, \cls{Game} and \cls{CommandInterpreter} from the UML. & Core \\
+Sat Nov 28 & \cls{Board} and the \cls{Square}/\cls{Property} hierarchy with all 40 squares, built from data tables; \cls{Academic}, \cls{Residence}, \cls{Gym} rent rules; \cls{MonopolyBlock}. & Core \\
 Sat Nov 28 & \cls{TextDisplay}: the 40-square board with player pieces and improvement markers, as an observer of \cls{Game}. & Core \\
-Sat Nov 28 & \cls{CommandInterpreter}; new-game setup (number of players, names, pieces, \$1500 each); \cls{Dice} with an optional seed. & Core \\
+Sat Nov 28 & \cls{CommandInterpreter} with its table of commands; new-game setup (number of players, names, pieces, \$1500 each); \cls{Dice} with an optional seed. & Core \\
 \midrule
 \multicolumn{3}{@{}l}{\textit{Phase 2 --- Core gameplay}} \\
 Sun Nov 29 & \texttt{roll}, \texttt{next}, movement, passing and landing on Collect OSAP, doubles; \texttt{roll d1 d2} in testing mode. & Core \\
@@ -64,9 +63,9 @@ Mon Nov 30 & \texttt{save}; \texttt{assets} and \texttt{all}. & Core \\
 Mon Nov 30 & DC Tims Line (doubles, pay \$50, cups, forced exit on the third turn, three doubles); Go to Tims, Goose Nesting, Coop Fee, Tuition (\$300 or 10\%). & High \\
 \midrule
 \multicolumn{3}{@{}l}{\textit{Phase 3 --- Remaining features}} \\
-Tue Dec 1 & \cls{CardSquare}, \cls{Deck} and \cls{Card} subclasses for SLC and Needles Hall with the specified probabilities; Roll Up the Rim cups (1\%, at most 4 active). & High \\
+Tue Dec 1 & \cls{SLC} and \cls{NeedlesHall} squares with the specified probability tables; Roll Up the Rim cups (1\%, at most 4 active). & High \\
 Tue Dec 1 & \texttt{improve buy/sell}, \texttt{mortgage}, \texttt{unmortgage}, including the 10\% fee for receiving a mortgaged property. & High \\
-Wed Dec 2 & \cls{Auction} (raising and withdrawing), triggered by declining to buy and by bankruptcy to the Bank. & Later \\
+Wed Dec 2 & Auctions (\texttt{Game::auction}: raising and withdrawing), triggered by declining to buy and by bankruptcy to the Bank. & Later \\
 Wed Dec 2 & \texttt{trade} (money/property combinations, rejection rules for improved monopolies). & Later \\
 \midrule
 \multicolumn{3}{@{}l}{\textit{Phase 4 --- Testing, documentation, submission}} \\
@@ -103,11 +102,13 @@ Observer is \emph{not} a good fit for interactions between the squares themselve
 
 \subsection*{Question 2. Suppose that we wanted to model SLC and Needles Hall more closely to Chance and Community Chest cards. Is there a suitable design pattern you could use? How would you use it?}
 
-Yes: I would represent each card as an object using the \textbf{Command} (or Strategy) pattern, and keep the cards in a deck.
+Yes: to model them as cards, I would represent each card as an object using the \textbf{Command} (or Strategy) pattern, and keep the cards in a deck.
 
 An abstract \cls{Card} class declares a single pure virtual method, \texttt{apply(Player\&, Game\&)}. Each kind of effect is a concrete subclass: \cls{MoveCard} (move forward or back $n$ squares), \cls{GoToTimsCard}, \cls{AdvanceToOSAPCard}, \cls{MoneyCard} (gain or lose a fixed amount) and \cls{RimCupCard}. A \cls{Deck} owns its cards (as \texttt{unique\_ptr<Card>}) and draws one when a player lands on the square. SLC and Needles Hall are both instances of one \cls{CardSquare} class, configured with different decks, so neither square contains any \texttt{if}/\texttt{else} logic about specific outcomes.
 
-To match the current specification, my \cls{Deck} stores a weight with each card and draws with the given probabilities (for example, ``Back 3'' has weight 3 out of 24). To model real Chance and Community Chest cards more closely, only the \cls{Deck} would change: it would hold a shuffled sequence of cards, draw from the top and put cards back at the bottom, and a card like ``Get out of DC Tims Line free'' could be kept by the player until used and then returned. New card types are new \cls{Card} subclasses, and a deck's contents could even be read from a file, without changing \cls{CardSquare}, \cls{Game} or the existing cards.
+The \cls{Deck} would hold a shuffled sequence of cards, draw from the top and put cards back at the bottom, and a card like ``Get out of DC Tims Line free'' could be kept by the player until used and then returned. New card types would be new \cls{Card} subclasses, and a deck's contents could even be read from a file, without changing \cls{CardSquare}, \cls{Game} or the existing cards.
+
+For the specification as written, I do not plan to build this. The outcomes are independent random draws with fixed probabilities, not cards that are drawn and returned, so my \cls{SLC} and \cls{NeedlesHall} squares each hold a small table of (probability, effect) pairs and pick from it when a player lands. Because all of that logic sits behind \texttt{onLand()}, switching to the card design later would only change those two classes.
 
 \subsection*{Question 3. Is the Decorator Pattern a good pattern to use when implementing Improvements? Why or why not?}
 
@@ -124,10 +125,11 @@ I therefore store the number of improvements as an integer in \cls{Academic}, to
 \section{Design Notes Supporting the Plan}
 
 \begin{itemize}
-  \item \textbf{Data-driven board.} \cls{BoardFactory} creates the 40 squares from tables that mirror the specification (name, block, cost, improvement cost, tuition levels). Changing a price or a tuition value, or reordering the board, is a data change only.
+  \item \textbf{Data-driven board.} \cls{Board} creates the 40 squares from tables that mirror the specification (name, block, cost, improvement cost, tuition levels). Changing a price or a tuition value, or reordering the board, is a data change only.
   \item \textbf{Polymorphic squares.} The game loop calls \texttt{square.onLand(player, game)} and never checks what kind of square it is. Rent differences are handled by \cls{Academic}, \cls{Residence} and \cls{Gym} overriding \texttt{rent()}.
   \item \textbf{One place for payments.} All payments go through \texttt{Game::charge(debtor, creditor, amount)}, where a null creditor means the Bank. This single function handles insufficient funds, raising money and bankruptcy, so tuition, rent, fees and Needles Hall all behave consistently.
-  \item \textbf{Command objects.} \cls{CommandInterpreter} maps command names to \cls{Command} objects, and each command checks whether it is currently allowed (for example, \texttt{bankrupt} only when the player owes more than they have). Unknown or misspelled commands print a help message instead of crashing.
+  \item \textbf{Command table.} \cls{CommandInterpreter} keeps a table that maps each command name to the action it runs on \cls{Game}, so adding or renaming a command is one table entry rather than another branch in an \texttt{if}/\texttt{else} chain. \cls{Game} checks whether a command is currently allowed (for example, \texttt{bankrupt} only when the player owes more than they have). Unknown or misspelled commands print a help message instead of crashing.
+  \item \textbf{Observer for display.} \cls{Game} notifies its observers after each state change and \cls{TextDisplay} redraws; the game rules never call the display directly.
   \item \textbf{Separate persistence.} \cls{GameIO} is the only class that knows the save-file format, so the format can change without touching game logic.
 \end{itemize}
 

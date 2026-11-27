@@ -24,33 +24,15 @@ digraph Watopoly {
 
   CommandInterpreter [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3">
     <tr><td><b>CommandInterpreter</b></td></tr><hr/>
-    <tr><td align="left">+ run(in: istream&amp;)<br align="left"/>+ addCommand(name, cmd: unique_ptr&lt;Command&gt;)<br align="left"/>+ rename(oldName, newName)<br align="left"/></td></tr></table>>];
-
-  Command [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#f3f6fb">
-    <tr><td><i><b>Command</b></i></td></tr><hr/>
-    <tr><td align="left"><i>+ execute(g: Game&amp;, args: vector&lt;string&gt;)</i><br align="left"/>+ allowedNow(g: Game&amp;): bool<br align="left"/></td></tr></table>>];
-
-  Commands [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3">
-    <tr><td colspan="2"><b>Concrete commands</b> <font color="#777777">(one class each)</font></td></tr>
-    <tr><td align="left"><b>RollCommand</b><br align="left"/><b>NextCommand</b><br align="left"/><b>TradeCommand</b><br align="left"/><b>ImproveCommand</b><br align="left"/><b>MortgageCommand</b><br align="left"/></td>
-        <td align="left"><b>UnmortgageCommand</b><br align="left"/><b>BankruptCommand</b><br align="left"/><b>AssetsCommand</b><br align="left"/><b>AllCommand</b><br align="left"/><b>SaveCommand</b><br align="left"/></td></tr><hr/>
-    <tr><td colspan="2" align="left">+ execute(g: Game&amp;, args: vector&lt;string&gt;)<br align="left"/></td></tr></table>>];
+    <tr><td align="left">+ run(in: istream&amp;)<br align="left"/>+ addCommand(name, action: function&lt;void(Game&amp;, args)&gt;)<br align="left"/>+ rename(oldName, newName)<br align="left"/></td></tr></table>>];
 
   Dice [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3">
     <tr><td><b>Dice</b></td></tr><hr/>
     <tr><td align="left">+ roll(): pair&lt;int,int&gt;<br align="left"/>+ isDoubles(): bool<br align="left"/>+ randomInt(lo: int, hi: int): int<br align="left"/></td></tr></table>>];
 
-  Auction [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3">
-    <tr><td><b>Auction</b></td></tr><hr/>
-    <tr><td align="left">+ run(p: Property&amp;, bidders: vector&lt;Player*&gt;): Player*<br align="left"/></td></tr></table>>];
-
   GameIO [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3">
     <tr><td><b>GameIO</b></td></tr><hr/>
     <tr><td align="left">+ save(g: const Game&amp;, file)<br align="left"/>+ load(file): unique_ptr&lt;Game&gt;<br align="left"/></td></tr></table>>];
-
-  BoardFactory [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3">
-    <tr><td><b>BoardFactory</b></td></tr><hr/>
-    <tr><td align="left">+ createStandardBoard(): unique_ptr&lt;Board&gt;<br align="left"/></td></tr></table>>];
 
   Player [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#fff7e6">
     <tr><td><b>Player</b></td></tr><hr/>
@@ -96,50 +78,31 @@ digraph Watopoly {
     <tr><td><b>GoToTims, GooseNesting,<br/>TuitionSquare, CoopFee</b></td></tr><hr/>
     <tr><td align="left">+ onLand(p, g)  <font color="#777777">// one class each</font><br align="left"/></td></tr></table>>];
 
-  CardSquare [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3">
-    <tr><td><b>CardSquare</b></td></tr><tr><td><font color="#777777">(SLC, Needles Hall)</font></td></tr><hr/>
-    <tr><td align="left">+ onLand(p, g)<br align="left"/></td></tr></table>>];
-
-  Deck [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3">
-    <tr><td><b>Deck</b></td></tr><hr/>
-    <tr><td align="left">+ draw(d: Dice&amp;): Card&amp;<br align="left"/>+ add(c: unique_ptr&lt;Card&gt;, weight: int)<br align="left"/></td></tr></table>>];
-
-  Card [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#f3f6fb">
-    <tr><td><i><b>Card</b></i></td></tr><hr/>
-    <tr><td align="left"><i>+ apply(p: Player&amp;, g: Game&amp;)</i><br align="left"/></td></tr></table>>];
-
-  Cards [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3">
-    <tr><td><b>MoveCard, GoToTimsCard, AdvanceToOSAPCard,<br/>MoneyCard, RimCupCard</b></td></tr><hr/>
-    <tr><td align="left">+ apply(p: Player&amp;, g: Game&amp;)  <font color="#777777">// one class each</font><br align="left"/></td></tr></table>>];
+  CardLike [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3">
+    <tr><td><b>SLC, NeedlesHall</b></td></tr><hr/>
+    <tr><td align="left">+ onLand(p, g)  <font color="#777777">// one class each</font><br align="left"/></td></tr></table>>];
 
   // ---------- layout hints ----------
-  { rank=same; Subject; Observer; TextDisplay; CommandInterpreter; Command; }
-  { rank=same; Game; Commands; }
-  { rank=same; Board; Player; Dice; Auction; GameIO; }
-  { rank=same; Square; MonopolyBlock; BoardFactory; }
-  { rank=same; Academic; Residence; Gym; CollectOSAP; DCTimsLine; SimpleSquares; CardSquare; }
-  { rank=same; Deck; Card; Cards; }
+  { rank=same; Subject; Observer; TextDisplay; CommandInterpreter; }
+  { rank=same; Board; Player; Dice; GameIO; }
+  { rank=same; Square; Property; MonopolyBlock; }
+  { rank=same; Academic; Residence; Gym; CollectOSAP; DCTimsLine; SimpleSquares; CardLike; }
 
   // ---------- inheritance (hollow triangle) ----------
   edge [arrowhead=empty, style=solid];
   Game -> Subject;
   TextDisplay -> Observer;
-  Commands -> Command;
   Property -> Square;
   Academic -> Property; Residence -> Property; Gym -> Property;
-  CollectOSAP -> Square; DCTimsLine -> Square; SimpleSquares -> Square; CardSquare -> Square;
-  Cards -> Card;
+  CollectOSAP -> Square; DCTimsLine -> Square; SimpleSquares -> Square; CardLike -> Square;
 
   // ---------- composition (filled diamond at owner) ----------
   edge [arrowhead=none, arrowtail=diamond, dir=back];
   Game -> Board [headlabel="1"];
   Game -> Player [headlabel="2..6"];
   Game -> Dice [headlabel="1"];
-  CommandInterpreter -> Command [headlabel="*"];
   Board -> Square [headlabel="40"];
   Board -> MonopolyBlock [headlabel="8"];
-  CardSquare -> Deck [headlabel="1"];
-  Deck -> Card [headlabel="*"];
 
   // ---------- aggregation (hollow diamond: non-owning) ----------
   edge [arrowhead=none, arrowtail=odiamond, dir=back];
@@ -151,7 +114,5 @@ digraph Watopoly {
   edge [arrowhead=vee, arrowtail=none, dir=forward, style=solid];
   CommandInterpreter -> Game [xlabel="drives"];
   edge [style=dashed];
-  Game -> Auction [xlabel="uses"];
   Game -> GameIO [xlabel="uses"];
-  BoardFactory -> Board [xlabel="creates"];
 }
