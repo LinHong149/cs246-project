@@ -28,19 +28,15 @@
 \begin{document}
 
 {\LARGE\bfseries Watopoly Plan of Attack}\\[3pt]
-{\large CS246 Fall 2026 \quad Due Date 1}\\[2pt]
 
 \section{Overview}
 
 I am implementing Watopoly, a Monopoly variant played on a 40-square board of University of Waterloo buildings, for 2--6 human players, with a text display, saving and loading (\texttt{-load}), and a testing mode (\texttt{-testing}). My design (see \texttt{uml.pdf}) is built around a \cls{Game} controller that owns the \cls{Board}, the \cls{Player}s and the \cls{Dice}. Each square on the board is an object in a \cls{Square} class hierarchy that decides what happens when a player lands on it, so adding or changing a square never requires changes to the game loop.
 
-I am working on this project alone. The specification describes it as two weeks of work for three people, and there is one week between the due dates, so this plan is built around priorities rather than assuming everything will be finished. My guiding principle, taken from the specification, is \emph{always have a working program}. I follow the specification's priority list: load/new game, then movement and rent, then buying, bankruptcy, saving, SLC/Needles Hall, improvements and finally trading. Each feature is committed to \texttt{main} only once it compiles and passes my tests, so at any point I can submit something that runs.
-
-I will also target the bonus for completing the project without explicit memory management: all ownership is through \texttt{std::unique\_ptr} and STL containers, and raw pointers are used only as non-owning references (for example, a property's owner). This costs nothing extra if it is done from the start.
+I follow the specification's priority list: load/new game, then movement and rent, then buying, bankruptcy, saving, SLC/Needles Hall, improvements and finally trading. 
 
 \section{Project Breakdown and Schedule}
-
-All tasks are mine. Each task is marked with a priority: \textbf{Core} tasks are the first five items on the specification's priority list and must be working for a passing demo; \textbf{High} tasks complete the main rules; \textbf{Later} tasks are attempted once everything above them works. Within each day, tasks are done in the order listed.
+I will be working alone so all the tasks are mine.
 
 \renewcommand{\arraystretch}{1.25}
 \begin{longtable}{@{}p{0.85in}p{4.35in}p{0.7in}@{}}
@@ -76,23 +72,9 @@ Fri Dec 4 & No new code after 11:00 am (the specification recommends none in the
 \bottomrule
 \end{longtable}
 
-\subsection*{If I fall behind}
-\begin{itemize}
-  \item The schedule is front-loaded so that all Core features are done by the end of Monday, Nov 30. If they are not, I stop and finish them before starting anything marked High or Later.
-  \item Auctions and trading are last because the specification lists trading last, and because each is a self-contained feature that the rest of the game does not depend on. If time runs out, a declined property simply stays with the Bank, and the \texttt{trade} command reports that it is not implemented rather than crashing.
-  \item The design documents are worth 40\% of the grade, so I will not take time from them on Thursday to add features.
-\end{itemize}
+\section{Questions}
 
-\subsection*{Process}
-\begin{itemize}
-  \item I develop each feature on its own branch and merge it into \texttt{main} only after \texttt{make} succeeds on the student environment, so \texttt{main} is always submittable.
-  \item Testing mode and saved games are my main test tools: for each feature I keep a saved game that sets up the situation, plus a script of commands and the expected output, and I rerun all of them before each merge.
-  \item At the end of each day I compare progress with this schedule and move unfinished work forward, dropping Later tasks first.
-\end{itemize}
-
-\section{Answers to Specification Questions}
-
-\subsection*{Question 1. After reading this subsection, would the Observer Pattern be a good pattern to use when implementing a gameboard? Why or why not?}
+\subsection*{1. After reading this subsection, would the Observer Pattern be a good pattern to use when implementing a gameboard? Why or why not?}
 
 Yes, for the relationship between the game state and its \emph{displays}, but not for the relationships between squares.
 
@@ -100,7 +82,7 @@ The board display has to be redrawn after almost every command: whenever a playe
 
 Observer is \emph{not} a good fit for interactions between the squares themselves. A square's behaviour depends on the player who lands on it and on global rules (for example, rent depends on whether the owner holds the whole monopoly), not on events broadcast by other squares. Making all 40 squares observe each other would create many-to-many dependencies and make the order of updates hard to reason about. Instead, an \cls{Academic} building asks its \cls{MonopolyBlock} directly when it needs to know about the other buildings in its set, which is simpler and easier to test.
 
-\subsection*{Question 2. Suppose that we wanted to model SLC and Needles Hall more closely to Chance and Community Chest cards. Is there a suitable design pattern you could use? How would you use it?}
+\subsection*{2. Suppose that we wanted to model SLC and Needles Hall more closely to Chance and Community Chest cards. Is there a suitable design pattern you could use? How would you use it?}
 
 Yes: to model them as cards, I would represent each card as an object using the \textbf{Command} (or Strategy) pattern, and keep the cards in a deck.
 
@@ -110,7 +92,7 @@ The \cls{Deck} would hold a shuffled sequence of cards, draw from the top and pu
 
 For the specification as written, I do not plan to build this. The outcomes are independent random draws with fixed probabilities, not cards that are drawn and returned, so my \cls{SLC} and \cls{NeedlesHall} squares each hold a small table of (probability, effect) pairs and pick from it when a player lands. Because all of that logic sits behind \texttt{onLand()}, switching to the card design later would only change those two classes.
 
-\subsection*{Question 3. Is the Decorator Pattern a good pattern to use when implementing Improvements? Why or why not?}
+\subsection*{3. Is the Decorator Pattern a good pattern to use when implementing Improvements? Why or why not?}
 
 No. Although improvements look like ``extra features added to a building'', the Decorator pattern is a poor fit for them, for three reasons.
 
@@ -121,16 +103,5 @@ No. Although improvements look like ``extra features added to a building'', the 
 \end{enumerate}
 
 I therefore store the number of improvements as an integer in \cls{Academic}, together with its tuition table and improvement cost. \texttt{rent()} looks up the current tuition (doubled when the owner holds the full, unimproved monopoly), and \texttt{buyImprovement()}/\texttt{sellImprovement()} check the rules and adjust the count. This keeps the code simple, makes saving and loading the improvement count direct, and still lets the display show one \texttt{I} per improvement. Decorator would be more appropriate if improvements had genuinely different, combinable behaviours, which they do not in Watopoly.
-
-\section{Design Notes Supporting the Plan}
-
-\begin{itemize}
-  \item \textbf{Data-driven board.} \cls{Board} creates the 40 squares from tables that mirror the specification (name, block, cost, improvement cost, tuition levels). Changing a price or a tuition value, or reordering the board, is a data change only.
-  \item \textbf{Polymorphic squares.} The game loop calls \texttt{square.onLand(player, game)} and never checks what kind of square it is. Rent differences are handled by \cls{Academic}, \cls{Residence} and \cls{Gym} overriding \texttt{rent()}.
-  \item \textbf{One place for payments.} All payments go through \texttt{Game::charge(debtor, creditor, amount)}, where a null creditor means the Bank. This single function handles insufficient funds, raising money and bankruptcy, so tuition, rent, fees and Needles Hall all behave consistently.
-  \item \textbf{Command table.} \cls{CommandInterpreter} keeps a table that maps each command name to the action it runs on \cls{Game}, so adding or renaming a command is one table entry rather than another branch in an \texttt{if}/\texttt{else} chain. \cls{Game} checks whether a command is currently allowed (for example, \texttt{bankrupt} only when the player owes more than they have). Unknown or misspelled commands print a help message instead of crashing.
-  \item \textbf{Observer for display.} \cls{Game} notifies its observers after each state change and \cls{TextDisplay} redraws; the game rules never call the display directly.
-  \item \textbf{Separate persistence.} \cls{GameIO} is the only class that knows the save-file format, so the format can change without touching game logic.
-\end{itemize}
 
 \end{document}
