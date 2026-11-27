@@ -7,8 +7,6 @@
 \usepackage{tabularx}
 \usepackage{xcolor}
 \usepackage[hidelinks]{hyperref}
-\usepackage{tikz}
-\usetikzlibrary{arrows.meta}
 \pagestyle{empty}
 
 \begin{document}
@@ -20,18 +18,7 @@
 
 \vspace{6pt}
 \noindent
-\begin{minipage}[t]{0.40\linewidth}
-\small\textbf{Notation}\\[2pt]
-\begin{tabular}{@{}ll@{}}
-\tikz[baseline=-0.6ex]\draw[-{Triangle[open]}] (0,0)--(0.9,0); & inheritance (is-a) \\
-\tikz[baseline=-0.6ex]\draw[{Diamond[]}-] (0,0)--(0.9,0); & composition (owns, via \texttt{unique\_ptr}) \\
-\tikz[baseline=-0.6ex]\draw[{Diamond[open]}-] (0,0)--(0.9,0); & aggregation (non-owning raw pointer) \\
-\tikz[baseline=-0.6ex]\draw[-{Straight Barb}] (0,0)--(0.9,0); & association \\
-\tikz[baseline=-0.6ex]\draw[dashed,-{Straight Barb}] (0,0)--(0.9,0); & dependency (uses / creates) \\
-\textit{Italic} & abstract class or pure virtual method \\
-\end{tabular}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.57\linewidth}
+\begin{minipage}[t]{\linewidth}
 \small\textbf{Design patterns}\\[2pt]
 \begin{tabularx}{\linewidth}{@{}lX@{}}
 \textbf{Observer} & \texttt{Game} is a \texttt{Subject}; \texttt{TextDisplay} observes it and redraws the board after every state change. A graphical display could be added as a second observer. \\
