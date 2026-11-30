@@ -1,0 +1,16 @@
+roll 1 1
+mortgage ML
+bankrupt
+yes
+no
+all
+roll 1 2
+next
+roll 38 0
+next
+bankrupt
+10
+20
+withdraw
+all
+save tests/e.sav

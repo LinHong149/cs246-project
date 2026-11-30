@@ -1,0 +1,24 @@
+roll 1 2
+yes
+yes
+next
+roll 1 2
+next
+roll 1 2
+all
+bankrupt
+roll 3 3
+no
+withdraw
+withdraw
+roll 1 1
+no
+withdraw
+withdraw
+roll 2 2
+all
+next
+pay
+roll 1 0
+next
+bankrupt
