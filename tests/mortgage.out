@@ -1,0 +1,23 @@
+Ann ($500) > Ann mortgages MKV for $100.
+Ann ($600) > MKV is already mortgaged.
+Ann ($600) > You do not own ECH.
+Ann ($600) > You do not own XYZ.
+Ann ($600) > UWP is not mortgaged.
+Ann ($600) > Ann unmortgages MKV for $120.
+Ann ($480) > You do not own HH.
+Ann ($480) > Ann mortgages UWP for $100.
+Ann ($580) > Ann rolls 15 and 0.
+Ann lands on UWP.
+Ann owns UWP.
+Ann ($580) > It is Bob's turn.
+Bob is in the DC Tims Line: roll for doubles, pay $50 (pay) or use a cup (cup).
+Bob ($60) > Bob rolls 2 and 3.
+This is Bob's third turn in the DC Tims Line, so they must leave.
+Bob pays $50 to the Bank.
+Bob lands on UWP.
+UWP is mortgaged, so nothing is owed.
+Bob ($10) > Bob (B): $10, 0 Roll Up the Rim cup(s), on UWP
+  ECH [Arts2] $100
+  PAS [Arts2] $100
+  HH [Arts2] $120, mortgaged
+Bob ($10) > 

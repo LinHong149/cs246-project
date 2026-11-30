@@ -1,0 +1,5 @@
+roll 5 5
+roll 1 2
+yes
+save tests/saved.tmp
+save

@@ -51,6 +51,16 @@ make
 | `help` | List the commands |
 | `quit` | Exit |
 
+## Tests
+
+Each test in the `tests` folder is a set of command-line arguments (`.args`), an input script (`.in`) and the expected output (`.out`). After building, run them all with:
+
+```bash
+tests/run.sh
+```
+
+`tests/run.sh -u` regenerates the expected outputs.
+
 ## Sample games
 
 The `tests` folder has saved games and input scripts, for example:

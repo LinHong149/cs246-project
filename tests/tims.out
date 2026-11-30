@@ -1,0 +1,53 @@
+Ann ($500) > Ann rolls 1 and 2.
+This is Ann's third turn in the DC Tims Line, so they must leave.
+Use a Roll Up the Rim cup instead of paying $50? (yes/no): Ann uses a Roll Up the Rim cup.
+Ann lands on DWE.
+Ann, buy DWE for $140? (yes/no): Ann buys DWE.
+Ann ($360) > It is Bob's turn.
+Bob is in the DC Tims Line: roll for doubles, pay $50 (pay) or use a cup (cup).
+Bob ($500) > Bob rolls 1 and 2.
+Bob stays in the DC Tims Line.
+Bob ($500) > It is Cat's turn.
+Cat is in the DC Tims Line: roll for doubles, pay $50 (pay) or use a cup (cup).
+Cat ($20) > Cat rolls 1 and 2.
+This is Cat's third turn in the DC Tims Line, so they must leave.
+Cat owes $50 to the Bank but has $20.
+Cat must raise money (mortgage, improve <property> sell, trade) or declare bankrupt.
+Cat lands on DWE.
+DWE is owned by Ann.
+Cat owes $10 to Ann but has $20.
+Cat must raise money (mortgage, improve <property> sell, trade) or declare bankrupt.
+Cat ($20) > Ann (G): $360, 0 Roll Up the Rim cup(s), on DWE
+  DWE [Eng] $140
+Bob (B): $500, 0 Roll Up the Rim cup(s), on DC Tims Line (in line, turn 2)
+  RCH [Eng] $140
+Cat (D): $20, 0 Roll Up the Rim cup(s), on DWE
+Cat ($20) > Cat drops out of university.
+It is Ann's turn.
+Ann ($360) > Ann rolls 3 and 3.
+Ann lands on OPT.
+Ann, buy OPT for $200? (yes/no): Auction for OPT.
+Ann ($360), the current bid is $0. Enter a higher bid or withdraw: Bob ($500), the current bid is $0. Enter a higher bid or withdraw: Nobody bid, so OPT stays unowned.
+Doubles! Ann rolls again.
+Ann ($360) > Ann rolls 1 and 1.
+Ann lands on EV1.
+Ann, buy EV1 for $220? (yes/no): Auction for EV1.
+Ann ($360), the current bid is $0. Enter a higher bid or withdraw: Bob ($500), the current bid is $0. Enter a higher bid or withdraw: Nobody bid, so EV1 stays unowned.
+Doubles! Ann rolls again.
+Ann ($360) > Ann rolls 2 and 2.
+Three doubles in a row!
+Ann is sent to the DC Tims Line.
+Ann ($360) > Ann (G): $360, 0 Roll Up the Rim cup(s), on DC Tims Line (in line, turn 1)
+  DWE [Eng] $140
+Bob (B): $500, 0 Roll Up the Rim cup(s), on DC Tims Line (in line, turn 2)
+  RCH [Eng] $140
+Ann ($360) > It is Bob's turn.
+Bob is in the DC Tims Line: roll for doubles, pay $50 (pay) or use a cup (cup).
+Bob ($500) > Bob pays $50 and leaves the DC Tims Line.
+Bob ($450) > Bob rolls 1 and 0.
+Bob lands on RCH.
+Bob owns RCH.
+Bob ($450) > It is Ann's turn.
+Ann is in the DC Tims Line: roll for doubles, pay $50 (pay) or use a cup (cup).
+Ann ($360) > You can only declare bankruptcy when you owe more than you have.
+Ann ($360) > 

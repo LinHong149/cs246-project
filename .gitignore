@@ -21,3 +21,6 @@ a.out
 # Debugging
 core
 vgcore.*
+
+# Test scratch files
+*.tmp

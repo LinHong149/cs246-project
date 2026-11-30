@@ -1,0 +1,40 @@
+Ann ($500) > Ann (G): $500, 1 Roll Up the Rim cup(s), on COLLECT OSAP
+  AL [Arts1] $40, improvements: 2
+  ML [Arts1] $60
+  MKV [Residence] $200
+  UWP [Residence] $200
+Ann ($500) > Ann rolls 4 and 0.
+Ann lands on TUITION.
+Ann, pay $300 tuition or 10% of your total worth? (300/10%): 10% of Ann's total worth is $110.
+Ann pays $110 to the Bank.
+Ann ($390) > It is Bob's turn.
+Bob is in the DC Tims Line: roll for doubles, pay $50 (pay) or use a cup (cup).
+Bob ($60) > You do not have a Roll Up the Rim cup.
+Bob ($60) > Bob pays $50 and leaves the DC Tims Line.
+Bob ($10) > Bob rolls 28 and 0.
+Bob lands on COOP FEE.
+Bob must pay the $150 coop fee.
+Bob owes $150 to the Bank but has $10.
+Bob must raise money (mortgage, improve <property> sell, trade) or declare bankrupt.
+Bob ($10) > You must settle what you owe before ending your turn.
+Bob ($10) > Bob drops out of university.
+Auction for ECH.
+Ann ($390), the current bid is $0. Enter a higher bid or withdraw: Cat ($1500), the current bid is $10. Enter a higher bid or withdraw: Ann wins ECH for $10.
+Auction for PAS.
+Ann ($380), the current bid is $0. Enter a higher bid or withdraw: Cat ($1500), the current bid is $0. Enter a higher bid or withdraw: Nobody bid, so PAS stays unowned.
+Auction for HH.
+Ann ($380), the current bid is $0. Enter a higher bid or withdraw: Cat ($1500), the current bid is $0. Enter a higher bid or withdraw: Cat wins HH for $5.
+It is Cat's turn.
+Cat ($1495) > Ann (G): $380, 1 Roll Up the Rim cup(s), on TUITION
+  AL [Arts1] $40, improvements: 2
+  ML [Arts1] $60
+  MKV [Residence] $200
+  UWP [Residence] $200
+  ECH [Arts2] $100
+Cat (D): $1495, 0 Roll Up the Rim cup(s), on DC Tims Line
+  PAC [Gym] $150
+  CIF [Gym] $150
+  MC [Math] $350
+  DC [Math] $400
+  HH [Arts2] $120
+Cat ($1495) > 

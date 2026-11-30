@@ -1,0 +1,58 @@
+Ann ($500) > Ann rolls 9 and 0.
+Ann lands on HH.
+HH is mortgaged, so nothing is owed.
+Ann ($500) > It is Bob's turn.
+Bob is in the DC Tims Line: roll for doubles, pay $50 (pay) or use a cup (cup).
+Bob ($60) > Bob rolls 1 and 4.
+This is Bob's third turn in the DC Tims Line, so they must leave.
+Bob pays $50 to the Bank.
+Bob lands on UWP.
+UWP is owned by Ann.
+Bob owes $50 to Ann but has $10.
+Bob must raise money (mortgage, improve <property> sell, trade) or declare bankrupt.
+Bob ($10) > Bob mortgages ECH for $50.
+Bob pays $50 to Ann.
+Bob ($10) > It is Cat's turn.
+Cat ($1500) > Cat rolls 1 and 1.
+Cat lands on PAC.
+Cat owns PAC.
+Doubles! Cat rolls again.
+Cat ($1500) > Cat rolls 13 and 12.
+Cat lands on MC.
+Cat owns MC.
+Cat ($1500) > It is Ann's turn.
+Ann ($550) > Ann rolls 1 and 2.
+Ann lands on PAC.
+PAC is owned by Cat.
+Ann pays $30 to Cat.
+Ann ($520) > It is Bob's turn.
+Bob ($10) > Bob rolls 22 and 0.
+Bob lands on MC.
+MC is owned by Cat.
+Bob owes $70 to Cat but has $10.
+Bob must raise money (mortgage, improve <property> sell, trade) or declare bankrupt.
+Bob ($10) > Bob mortgages PAS for $50.
+Bob ($60) > Bob drops out of university.
+Cat receives all of Bob's assets.
+ECH is mortgaged, so Cat owes a 10% fee.
+Cat pays $10 to the Bank.
+Cat, unmortgage ECH now for $50? (yes/no): PAS is mortgaged, so Cat owes a 10% fee.
+Cat pays $10 to the Bank.
+Cat, unmortgage PAS now for $50? (yes/no): Cat unmortgages PAS.
+HH is mortgaged, so Cat owes a 10% fee.
+Cat pays $12 to the Bank.
+Cat, unmortgage HH now for $60? (yes/no): It is Cat's turn.
+Cat ($1508) > Ann (G): $520, 1 Roll Up the Rim cup(s), on PAC
+  AL [Arts1] $40, improvements: 2
+  ML [Arts1] $60
+  MKV [Residence] $200
+  UWP [Residence] $200
+Cat (D): $1508, 0 Roll Up the Rim cup(s), on MC
+  PAC [Gym] $150
+  CIF [Gym] $150
+  MC [Math] $350
+  DC [Math] $400
+  ECH [Arts2] $100, mortgaged
+  PAS [Arts2] $100
+  HH [Arts2] $120, mortgaged
+Cat ($1508) > 

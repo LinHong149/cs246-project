@@ -1,0 +1,29 @@
+Ann ($500) > Ann sells an improvement on AL for $25.
+Ann ($525) > Ann sells an improvement on AL for $25.
+Ann ($550) > Trade rejected: money cannot be traded for money.
+Ann ($550) > Bob, Ann offers AL for HH. (accept/reject): Bob accepts the trade.
+HH is mortgaged, so Ann owes a 10% fee.
+Ann pays $12 to the Bank.
+Ann, unmortgage HH now for $60? (yes/no): _________________________________________________________________________________________
+Ann ($538) > Trade rejected: you do not have $5000.
+Ann ($538) > Cat, Ann offers ML for $300. (accept/reject): Cat rejects the trade.
+Ann ($538) > Trade rejected: Bob does not have $9999.
+Ann ($538) > There is no other player named Ann.
+Ann ($538) > Bob, Ann offers HH for PAS. (accept/reject): Bob accepts the trade.
+HH is mortgaged, so Bob owes a 10% fee.
+Bob pays $12 to the Bank.
+Ann ($538) > Ann (G): $538, 1 Roll Up the Rim cup(s), on COLLECT OSAP
+  ML [Arts1] $60
+  MKV [Residence] $200
+  UWP [Residence] $200
+  PAS [Arts2] $100
+Bob (B): $48, 0 Roll Up the Rim cup(s), on DC Tims Line (in line, turn 3)
+  ECH [Arts2] $100
+  AL [Arts1] $40
+  HH [Arts2] $120, mortgaged
+Cat (D): $1500, 0 Roll Up the Rim cup(s), on DC Tims Line
+  PAC [Gym] $150
+  CIF [Gym] $150
+  MC [Math] $350
+  DC [Math] $400
+Ann ($538) > 

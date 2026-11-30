@@ -1,0 +1,18 @@
+Ann ($360) > Ann (G): $360, 1 Roll Up the Rim cup(s), on DWE
+  AL [Arts1] $40, improvements: 2
+  ML [Arts1] $60
+  MKV [Residence] $200
+  DWE [Eng] $140
+  UWP [Residence] $200
+Bob (B): $60, 0 Roll Up the Rim cup(s), on DC Tims Line (in line, turn 3)
+  ECH [Arts2] $100
+  PAS [Arts2] $100
+  HH [Arts2] $120, mortgaged
+Cat (D): $1500, 0 Roll Up the Rim cup(s), on DC Tims Line
+  PAC [Gym] $150
+  CIF [Gym] $150
+  MC [Math] $350
+  DC [Math] $400
+Ann ($360) > Usage: roll
+Ann ($360) > roll, next, trade <name> <give> <receive>, improve <property> buy/sell, mortgage <property>, unmortgage <property>, bankrupt, assets, all, pay, cup, board, save <filename>, quit
+Ann ($360) > 

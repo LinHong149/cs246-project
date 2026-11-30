@@ -1,0 +1,14 @@
+improve AL sell
+improve AL sell
+trade Bob 100 200
+trade Bob AL HH
+accept
+no
+trade Cat 5000 MC
+trade Cat ML 300
+reject
+trade Bob UWP 9999
+trade Ann AL 5
+trade Bob HH PAS
+accept
+all

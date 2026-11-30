@@ -1,0 +1,17 @@
+roll 9 0
+next
+roll 1 4
+mortgage ECH
+next
+roll 1 1
+roll 13 12
+next
+roll 1 2
+next
+roll 22 0
+mortgage PAS
+bankrupt
+no
+yes
+no
+all

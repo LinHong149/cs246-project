@@ -1,0 +1,14 @@
+Ann ($500) > Unknown command foo. Type help for the list of commands.
+Ann ($500) > Usage: roll
+Ann ($500) > Usage: roll
+Ann ($500) > Usage: trade <name> <give> <receive>
+Ann ($500) > Usage: improve <property> buy/sell
+Ann ($500) > Usage: improve <property> buy/sell
+Ann ($500) > Usage: mortgage <property>
+Ann ($500) > Usage: unmortgage <property>
+Ann ($500) > You must roll before ending your turn.
+Ann ($500) > You can only declare bankruptcy when you owe more than you have.
+Ann ($500) > You can only pay to leave the DC Tims Line before rolling while you are in it.
+Ann ($500) > You can only use a cup before rolling while you are in the DC Tims Line.
+Ann ($500) > roll, next, trade <name> <give> <receive>, improve <property> buy/sell, mortgage <property>, unmortgage <property>, bankrupt, assets, all, pay, cup, board, save <filename>, quit
+Ann ($500) > Ann ($500) > 

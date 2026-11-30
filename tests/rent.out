@@ -1,0 +1,36 @@
+Number of players (2-6): Player 1 name: Piece for Ann (G Goose, B GRT Bus, D Tim Hortons Doughnut, P Professor, S Student, $ Money, L Laptop, T Pink tie): Player 2 name: Piece for Bob (G Goose, B GRT Bus, D Tim Hortons Doughnut, P Professor, S Student, $ Money, L Laptop, T Pink tie): _________________________________________________________________________________________
+Ann ($1500) > Ann rolls 1 and 0.
+Ann lands on AL.
+Ann, buy AL for $40? (yes/no): Ann buys AL.
+Ann ($1460) > It is Bob's turn.
+Bob ($1500) > Bob rolls 1 and 0.
+Bob lands on AL.
+AL is owned by Ann.
+Bob pays $2 to Ann.
+Bob ($1498) > It is Ann's turn.
+Ann ($1462) > Ann rolls 2 and 0.
+Ann lands on ML.
+Ann, buy ML for $60? (yes/no): Ann buys ML.
+Ann ($1402) > Ann buys an improvement on AL for $50.
+Ann ($1352) > It is Bob's turn.
+Bob ($1498) > Bob rolls 2 and 0.
+Bob lands on ML.
+ML is owned by Ann.
+Bob pays $8 to Ann.
+Bob ($1490) > It is Ann's turn.
+Ann ($1360) > Ann rolls 38 and 0.
+Ann collects $200 from OSAP.
+Ann lands on AL.
+Ann owns AL.
+Ann ($1560) > It is Bob's turn.
+Bob ($1490) > Bob rolls 38 and 0.
+Bob collects $200 from OSAP.
+Bob lands on AL.
+AL is owned by Ann.
+Bob pays $10 to Ann.
+Bob ($1680) > You do not own ML.
+Bob ($1680) > Ann (G): $1570, 0 Roll Up the Rim cup(s), on AL
+  AL [Arts1] $40, improvements: 1
+  ML [Arts1] $60
+Bob (B): $1680, 0 Roll Up the Rim cup(s), on AL
+Bob ($1680) > 

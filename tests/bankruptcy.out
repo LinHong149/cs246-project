@@ -1,0 +1,48 @@
+Ann ($10) > Ann rolls 1 and 1.
+Ann lands on DC.
+DC is owned by Bob.
+Ann owes $2000 to Bob but has $10.
+Ann must raise money (mortgage, improve <property> sell, trade) or declare bankrupt.
+Doubles! Ann rolls again.
+Ann ($10) > Ann mortgages ML for $30.
+Ann ($40) > Ann drops out of university.
+Bob receives all of Ann's assets.
+ML is mortgaged, so Bob owes a 10% fee.
+Bob pays $6 to the Bank.
+Bob, unmortgage ML now for $30? (yes/no): Bob unmortgages ML.
+MKV is mortgaged, so Bob owes a 10% fee.
+Bob pays $20 to the Bank.
+Bob, unmortgage MKV now for $100? (yes/no): It is Bob's turn.
+Bob ($534) > Bob (B): $534, 2 Roll Up the Rim cup(s), on COLLECT OSAP
+  MC [Math] $350
+  DC [Math] $400, improvements: 5
+  AL [Arts1] $40
+  ML [Arts1] $60
+  MKV [Residence] $200, mortgaged
+Cat (D): $100, 0 Roll Up the Rim cup(s), on COLLECT OSAP
+  PAC [Gym] $150
+Dan (P): $1000, 1 Roll Up the Rim cup(s), on MKV
+Bob ($534) > Bob rolls 1 and 2.
+Bob lands on ML.
+Bob owns ML.
+Bob ($534) > It is Cat's turn.
+Cat ($100) > Cat rolls 38 and 0.
+Cat lands on COOP FEE.
+Cat must pay the $150 coop fee.
+Cat owes $150 to the Bank but has $100.
+Cat must raise money (mortgage, improve <property> sell, trade) or declare bankrupt.
+Cat ($100) > You must settle what you owe before ending your turn.
+Cat ($100) > Cat drops out of university.
+Auction for PAC.
+Bob ($534), the current bid is $0. Enter a higher bid or withdraw: Dan ($1000), the current bid is $10. Enter a higher bid or withdraw: Bob ($534), the current bid is $20. Enter a higher bid or withdraw: Dan wins PAC for $20.
+It is Dan's turn.
+Dan ($980) > Bob (B): $534, 2 Roll Up the Rim cup(s), on ML
+  MC [Math] $350
+  DC [Math] $400, improvements: 5
+  AL [Arts1] $40
+  ML [Arts1] $60
+  MKV [Residence] $200, mortgaged
+Dan (P): $980, 1 Roll Up the Rim cup(s), on MKV
+  PAC [Gym] $150
+Dan ($980) > Game saved to tests/e.sav.
+Dan ($980) > 
