@@ -1,6 +1,7 @@
 module watopoly;
 import <iostream>;
 import <string>;
+import <vector>;
 
 CollectOSAP::CollectOSAP() : Square{"COLLECT OSAP"} {}
 
@@ -17,6 +18,34 @@ DCTimsLine::DCTimsLine() : Square{"DC Tims Line"} {}
 
 void DCTimsLine::onLand(Player &p, Game &g) {
     g.getOut() << p.getName() << " is just passing by the DC Tims Line." << std::endl;
+}
+
+void DCTimsLine::attemptLeave(Player &p, Game &g) {
+    std::ostream &out = g.getOut();
+    const Dice &dice = g.getDice();
+    if (dice.isDoubles()) {
+        out << "Doubles! " << p.getName() << " leaves the DC Tims Line." << std::endl;
+        p.leaveLine();
+        g.movePlayer(p, dice.sum());
+    } else if (p.getTurnsInLine() >= 2) {
+        out << "This is " << p.getName() << "'s third turn in the DC Tims Line, so they must leave."
+            << std::endl;
+        bool cup = false;
+        if (p.getCups() > 0) {
+            cup = g.prompt("Use a Roll Up the Rim cup instead of paying $50?", {"yes", "no"}) == "yes";
+        }
+        if (cup) {
+            p.setCups(p.getCups() - 1);
+            out << p.getName() << " uses a Roll Up the Rim cup." << std::endl;
+        } else {
+            g.charge(p, nullptr, 50);
+        }
+        p.leaveLine();
+        g.movePlayer(p, dice.sum());
+    } else {
+        p.waitInLine();
+        out << p.getName() << " stays in the DC Tims Line." << std::endl;
+    }
 }
 
 GoToTims::GoToTims() : Square{"GO TO TIMS"} {}
@@ -73,7 +102,7 @@ void SLC::onLand(Player &p, Game &g) {
     }
     if (r == 24) {
         out << "SLC: advance to Collect OSAP." << std::endl;
-        g.movePlayer(p, g.getBoard().size() - p.getPosition());
+        g.movePlayer(p, g.getBoard().distance(p.getPosition(), 0));
         return;
     }
     int steps = 3;

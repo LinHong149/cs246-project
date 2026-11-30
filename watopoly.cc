@@ -5,3 +5,4 @@ export import :property;
 export import :squares;
 export import :board;
 export import :game;
+export import :gameio;

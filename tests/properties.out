@@ -9,7 +9,7 @@ Bob pays $50 to the Bank.
 Bob lands on UWP.
 UWP is owned by Ann.
 Bob owes $50 to Ann but has $10.
-Bob must raise money (mortgage, improve <property> sell, trade) or declare bankrupt.
+Bob can raise up to $110 (mortgage, improve <property> sell, trade) or declare bankrupt.
 Bob ($10) > Bob mortgages ECH for $50.
 Bob pays $50 to Ann.
 Bob ($10) > It is Cat's turn.
@@ -30,7 +30,7 @@ Bob ($10) > Bob rolls 22 and 0.
 Bob lands on MC.
 MC is owned by Cat.
 Bob owes $70 to Cat but has $10.
-Bob must raise money (mortgage, improve <property> sell, trade) or declare bankrupt.
+Bob can raise up to $60 (mortgage, improve <property> sell, trade) or declare bankrupt.
 Bob ($10) > Bob mortgages PAS for $50.
 Bob ($60) > Bob drops out of university.
 Cat receives all of Bob's assets.

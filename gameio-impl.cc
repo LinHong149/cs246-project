@@ -1,10 +1,9 @@
-module gameio;
+module watopoly;
 import <iostream>;
 import <fstream>;
 import <string>;
 import <memory>;
 import <stdexcept>;
-import watopoly;
 
 bool GameIO::save(const Game &g, const std::string &file) {
     std::ofstream f{file};

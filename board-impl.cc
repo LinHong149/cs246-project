@@ -52,7 +52,6 @@ void Board::addAcademic(const std::string &name) {
         auto a = std::make_unique<Academic>(d.name, d.block, d.cost, d.improvementCost, d.tuition);
         MonopolyBlock *block = blockNamed(d.block);
         block->add(a.get());
-        a->setBlock(block);
         academics.push_back(a.get());
         addProperty(std::move(a));
     }
@@ -74,7 +73,9 @@ Board::Board() {
     squares.push_back(std::make_unique<NeedlesHall>());
     addAcademic("PAS");
     addAcademic("HH");
-    squares.push_back(std::make_unique<DCTimsLine>());
+    auto line = std::make_unique<DCTimsLine>();
+    tims = line.get();
+    squares.push_back(std::move(line));
     addAcademic("RCH");
     addProperty(std::make_unique<Gym>("PAC"));
     addAcademic("DWE");
@@ -134,4 +135,21 @@ Academic *Board::findAcademic(const std::string &name) const {
 
 const std::vector<Property *> &Board::getProperties() const {
     return properties;
+}
+
+MonopolyBlock &Board::blockOf(const Academic &a) const {
+    for (const auto &b : blocks) {
+        if (b->contains(a)) return *b;
+    }
+    return *blocks.front();
+}
+
+DCTimsLine &Board::getTimsLine() const {
+    return *tims;
+}
+
+int Board::distance(int from, int to) const {
+    int n = size();
+    int steps = ((to - from) % n + n) % n;
+    return steps == 0 ? n : steps;
 }

@@ -19,7 +19,7 @@ void Game::improve(const std::string &property, bool buy) {
     if (buy) {
         if (hasDebt()) {
             out << "You must settle what you owe first." << std::endl;
-        } else if (!a->getBlock().ownedEntirelyBy(&p)) {
+        } else if (!board.blockOf(*a).ownedEntirelyBy(&p)) {
             out << "You must own the whole " << a->getGroup() << " monopoly to improve "
                 << property << "." << std::endl;
         } else if (a->isMortgaged()) {
@@ -131,7 +131,8 @@ void Game::trade(const std::string &name, const std::string &give, const std::st
         }
     }
     for (Property *prop : {giveProp, receiveProp}) {
-        if (prop && !prop->tradable()) {
+        Academic *a = prop ? board.findAcademic(prop->getName()) : nullptr;
+        if (a && board.blockOf(*a).hasImprovements()) {
             out << "Trade rejected: the " << prop->getGroup() << " monopoly has improvements."
                 << std::endl;
             return;

@@ -123,29 +123,7 @@ void Game::resolveRoll() {
         << std::endl;
     canRoll = false;
     if (p.isInLine()) {
-        if (dice.isDoubles()) {
-            out << "Doubles! " << p.getName() << " leaves the DC Tims Line." << std::endl;
-            p.leaveLine();
-            movePlayer(p, dice.sum());
-        } else if (p.getTurnsInLine() >= 2) {
-            out << "This is " << p.getName() << "'s third turn in the DC Tims Line, so they must leave."
-                << std::endl;
-            bool cup = false;
-            if (p.getCups() > 0) {
-                cup = prompt("Use a Roll Up the Rim cup instead of paying $50?", {"yes", "no"}) == "yes";
-            }
-            if (cup) {
-                p.setCups(p.getCups() - 1);
-                out << p.getName() << " uses a Roll Up the Rim cup." << std::endl;
-            } else {
-                charge(p, nullptr, 50);
-            }
-            p.leaveLine();
-            movePlayer(p, dice.sum());
-        } else {
-            p.waitInLine();
-            out << p.getName() << " stays in the DC Tims Line." << std::endl;
-        }
+        board.getTimsLine().attemptLeave(p, *this);
     } else if (dice.isDoubles()) {
         ++doubles;
         if (doubles == 3) {
@@ -246,4 +224,14 @@ void Game::useCup() {
     p.leaveLine();
     out << p.getName() << " uses a Roll Up the Rim cup and leaves the DC Tims Line." << std::endl;
     notifyObservers();
+}
+
+void Game::save(const std::string &file) {
+    if (hasDebt()) {
+        out << "You cannot save while a payment is owed." << std::endl;
+    } else if (GameIO::save(*this, file)) {
+        out << "Game saved to " << file << "." << std::endl;
+    } else {
+        out << "Could not write to " << file << "." << std::endl;
+    }
 }

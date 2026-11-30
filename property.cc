@@ -21,7 +21,6 @@ export class Property : public Square {
     virtual int raisable() const;
     virtual int getImprovements() const;
     virtual int clearImprovements();
-    virtual bool tradable() const;
     virtual void reset();
     const std::string &getGroup() const;
     int getCost() const;
@@ -39,6 +38,7 @@ export class MonopolyBlock {
     explicit MonopolyBlock(const std::string &name);
     const std::string &getName() const;
     void add(Academic *a);
+    bool contains(const Academic &a) const;
     bool ownedEntirelyBy(const Player *p) const;
     bool hasImprovements() const;
 };
@@ -47,13 +47,10 @@ export class Academic : public Property {
     int improvementCost;
     std::vector<int> tuition;
     int improvements = 0;
-    const MonopolyBlock *block = nullptr;
 
   public:
     Academic(const std::string &name, const std::string &group, int cost,
              int improvementCost, const std::vector<int> &tuition);
-    void setBlock(const MonopolyBlock *b);
-    const MonopolyBlock &getBlock() const;
     int rent(const Game &g) const override;
     void buyImprovement();
     void sellImprovement();
@@ -61,7 +58,6 @@ export class Academic : public Property {
     int getImprovementCost() const;
     int getImprovements() const override;
     int clearImprovements() override;
-    bool tradable() const override;
     void reset() override;
     int worth() const override;
     int raisable() const override;

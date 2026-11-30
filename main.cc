@@ -6,7 +6,6 @@ import <random>;
 import <stdexcept>;
 import watopoly;
 import textdisplay;
-import gameio;
 import interpreter;
 import strutil;
 
@@ -48,15 +47,8 @@ void registerCommands(CommandInterpreter &ci, bool testing) {
     ci.addCommand("cup", [](Game &g, Args) { g.useCup(); });
     ci.addCommand("board", [](Game &g, Args) { g.notifyObservers(); });
     ci.addCommand("save", [](Game &g, Args args) {
-        if (args.size() != 1) {
-            g.getOut() << "Usage: save <filename>" << std::endl;
-        } else if (g.hasDebt()) {
-            g.getOut() << "You cannot save while a payment is owed." << std::endl;
-        } else if (GameIO::save(g, args[0])) {
-            g.getOut() << "Game saved to " << args[0] << "." << std::endl;
-        } else {
-            g.getOut() << "Could not write to " << args[0] << "." << std::endl;
-        }
+        if (args.size() == 1) g.save(args[0]);
+        else g.getOut() << "Usage: save <filename>" << std::endl;
     });
     ci.addCommand("help", [testing](Game &g, Args) {
         g.getOut() << "roll" << (testing ? " [<die1> <die2>]" : "") << ", next, "

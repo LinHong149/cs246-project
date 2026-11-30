@@ -56,10 +56,6 @@ int Property::clearImprovements() {
     return 0;
 }
 
-bool Property::tradable() const {
-    return true;
-}
-
 void Property::reset() {
     mortgaged = false;
 }
@@ -90,6 +86,13 @@ void MonopolyBlock::add(Academic *a) {
     members.push_back(a);
 }
 
+bool MonopolyBlock::contains(const Academic &a) const {
+    for (const Academic *member : members) {
+        if (member == &a) return true;
+    }
+    return false;
+}
+
 bool MonopolyBlock::ownedEntirelyBy(const Player *p) const {
     if (!p) return false;
     for (const Academic *a : members) {
@@ -109,17 +112,9 @@ Academic::Academic(const std::string &name, const std::string &group, int cost,
                    int improvementCost, const std::vector<int> &tuition)
     : Property{name, group, cost}, improvementCost{improvementCost}, tuition{tuition} {}
 
-void Academic::setBlock(const MonopolyBlock *b) {
-    block = b;
-}
-
-const MonopolyBlock &Academic::getBlock() const {
-    return *block;
-}
-
-int Academic::rent(const Game &) const {
+int Academic::rent(const Game &g) const {
     if (improvements > 0) return tuition[improvements];
-    if (block->ownedEntirelyBy(getOwner())) return 2 * tuition[0];
+    if (g.getBoard().blockOf(*this).ownedEntirelyBy(getOwner())) return 2 * tuition[0];
     return tuition[0];
 }
 
@@ -147,10 +142,6 @@ int Academic::clearImprovements() {
     int refund = improvements * improvementCost / 2;
     improvements = 0;
     return refund;
-}
-
-bool Academic::tradable() const {
-    return !block->hasImprovements();
 }
 
 void Academic::reset() {

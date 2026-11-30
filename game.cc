@@ -69,6 +69,7 @@ export class Game : public Subject {
     void bankrupt();
     void showAssets();
     void showAll();
+    void save(const std::string &file);
 
     void movePlayer(Player &p, int steps);
     void sendToTims(Player &p);

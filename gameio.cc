@@ -1,8 +1,9 @@
-export module gameio;
+export module watopoly:gameio;
 import <iostream>;
 import <string>;
 import <memory>;
-import watopoly;
+
+export class Game;
 
 export class GameIO {
   public:

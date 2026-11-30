@@ -25,8 +25,8 @@ void Game::charge(Player &debtor, Player *creditor, int amount) {
     debts.push_back({&debtor, creditor, amount});
     out << debtor.getName() << " owes $" << amount << " to " << to << " but has $"
         << debtor.getMoney() << "." << std::endl;
-    out << debtor.getName() << " must raise money (mortgage, improve <property> sell, trade)"
-        << " or declare bankrupt." << std::endl;
+    out << debtor.getName() << " can raise up to $" << debtor.maxRaisable()
+        << " (mortgage, improve <property> sell, trade) or declare bankrupt." << std::endl;
 }
 
 void Game::settleDebts() {

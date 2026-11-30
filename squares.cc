@@ -13,6 +13,7 @@ export class DCTimsLine : public Square {
   public:
     DCTimsLine();
     void onLand(Player &p, Game &g) override;
+    void attemptLeave(Player &p, Game &g);
 };
 
 export class GoToTims : public Square {

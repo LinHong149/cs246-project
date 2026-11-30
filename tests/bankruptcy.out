@@ -2,7 +2,7 @@ Ann ($10) > Ann rolls 1 and 1.
 Ann lands on DC.
 DC is owned by Bob.
 Ann owes $2000 to Bob but has $10.
-Ann must raise money (mortgage, improve <property> sell, trade) or declare bankrupt.
+Ann can raise up to $110 (mortgage, improve <property> sell, trade) or declare bankrupt.
 Doubles! Ann rolls again.
 Ann ($10) > Ann mortgages ML for $30.
 Ann ($40) > Ann drops out of university.
@@ -30,7 +30,7 @@ Cat ($100) > Cat rolls 38 and 0.
 Cat lands on COOP FEE.
 Cat must pay the $150 coop fee.
 Cat owes $150 to the Bank but has $100.
-Cat must raise money (mortgage, improve <property> sell, trade) or declare bankrupt.
+Cat can raise up to $175 (mortgage, improve <property> sell, trade) or declare bankrupt.
 Cat ($100) > You must settle what you owe before ending your turn.
 Cat ($100) > Cat drops out of university.
 Auction for PAC.
