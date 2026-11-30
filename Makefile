@@ -11,11 +11,16 @@ TARGET = watopoly
 # Source files, IN DEPENDENCY ORDER: a module's interface (.cc with "export module")
 # must come before its implementation file and before any file that imports it.
 # main.cc goes last.
-SRC = main.cc
+SRC = strutil.cc observer.cc observer-impl.cc dice.cc dice-impl.cc \
+      player.cc square.cc property.cc squares.cc board.cc game.cc watopoly.cc \
+      player-impl.cc square-impl.cc property-impl.cc squares-impl.cc board-impl.cc \
+      game-impl.cc game-bank.cc game-assets.cc \
+      textdisplay.cc textdisplay-impl.cc gameio.cc gameio-impl.cc \
+      interpreter.cc interpreter-impl.cc main.cc
 
 # System headers used anywhere in the project (each one is "import <name>;" in the code).
 # Add to this list whenever someone imports a new standard header, then run make clean.
-MODULES = iostream string vector map memory fstream sstream
+MODULES = iostream string vector map memory fstream sstream random utility deque functional stdexcept
 
 ARGS =
 
